@@ -11,9 +11,9 @@ from .verify import verify_record
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    if len(argv) != 2 or argv[1] in ("-h", "--help"):
         sys.stderr.write(__doc__)
-        return 2
+        return 0 if argv[1] in ("-h", "--help") else 2
     with open(argv[1], encoding="utf-8") as fh:
         data = json.load(fh)
     result = verify_record(

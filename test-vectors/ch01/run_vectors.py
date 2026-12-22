@@ -46,6 +46,10 @@ def self_checks() -> list[tuple[str, bool]]:
 
 
 def main() -> int:
+    import sys
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        return 0
     passed = failed = 0
     print(f"ed25519 backend: {ed25519.BACKEND}")
     for name, ok in self_checks():
