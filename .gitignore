@@ -1,0 +1,16 @@
+# Python bytecode (keeps compiled caches out of commits)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environment
+.venv/
+venv/
+
+# OS
+.DS_Store
