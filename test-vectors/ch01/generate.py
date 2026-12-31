@@ -222,6 +222,9 @@ def render(obj) -> str:
 
 
 def main(argv) -> int:
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
     check = "--check" in argv
     files = {HERE / "keys.json": render(keys_doc())}
     for name, vec in build().items():
