@@ -11,11 +11,21 @@ from .verify import verify_record
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    if len(argv) != 2 or argv[1] in ("-h", "--help"):
         sys.stderr.write(__doc__)
+        return 0 if argv[1] in ("-h", "--help") else 2
+
+    path = argv[1]
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        sys.stderr.write(f"error: input file not found: {path}\n")
         return 2
-    with open(argv[1], encoding="utf-8") as fh:
-        data = json.load(fh)
+    except json.JSONDecodeError as exc:
+        sys.stderr.write(f"error: invalid JSON in {path}: {exc.msg} at line {exc.lineno}, column {exc.colno}\n")
+        return 2
+
     result = verify_record(
         data.get("record"),
         predecessor=data.get("predecessor"),
